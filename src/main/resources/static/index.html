@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SmartBin — Intelligent Waste Management for Modern Cities</title>
+  <meta name="description" content="SmartBin is a smart-city waste management platform: live bin telemetry, overflow prediction, optimised collection routes and operations analytics." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/landing.css" />
+</head>
+<body class="landing">
+
+<header class="site-nav" id="siteNav">
+  <a class="site-brand" href="/">
+    <span class="brand-mark" id="navMark"></span>
+    <span>
+      <span class="brand-name">SmartBin</span>
+      <span class="brand-sub">City Waste OS</span>
+    </span>
+  </a>
+  <nav class="site-links">
+    <a href="#platform">Platform</a>
+    <a href="#map-preview">Live map</a>
+    <a href="#how">How it works</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/analytics">Analytics</a>
+  </nav>
+  <div class="site-actions">
+    <a class="btn btn-ghost--light btn-sm" href="/map">
+      <span>City map</span>
+    </a>
+    <a class="btn btn-primary btn-sm" href="/dashboard">Open control room</a>
+  </div>
+</header>
+
+<main>
+  <!-- ---------------- HERO ---------------- -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+      <div class="hero-grid-lines"></div>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="hero-eyebrow reveal"><span class="pulse-dot"></span> Smart city infrastructure · Bengaluru</span>
+        <h1 class="reveal" data-delay="1">
+          Every bin in the city,<br />
+          <span class="grad-text">on one clear map.</span>
+        </h1>
+        <p class="hero-sub reveal" data-delay="2">
+          SmartBin turns bin-level telemetry into clean routes, calm crews and a cleaner city.
+          It predicts overflow hours before it happens, then dispatches the nearest vehicle
+          with a single tap.
+        </p>
+        <div class="hero-actions reveal" data-delay="3">
+          <a class="btn btn-primary" href="/map">
+            <span>Open the live city map</span>
+            <span id="ctaArrow"></span>
+          </a>
+          <a class="btn btn-ghost--light" href="/dashboard">Explore the dashboard</a>
+        </div>
+        <div class="hero-proof reveal" data-delay="4">
+          <div class="proof-item"><strong id="proofBins">18</strong><span>bins monitored</span></div>
+          <div class="proof-sep"></div>
+          <div class="proof-item"><strong id="proofVehicles">5</strong><span>collection vehicles</span></div>
+          <div class="proof-sep"></div>
+          <div class="proof-item"><strong>20 s</strong><span>sensor interval</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" data-delay="2">
+        <div class="city-stage">
+          <div class="city-glow"></div>
+          <svg id="cityArt" class="city-art" role="img" aria-label="Isometric illustration of a connected city with smart bins and collection routes"></svg>
+
+          <div class="float-card fc-1" id="floatCritical">
+            <span class="fc-pulse"></span>
+            <div>
+              <span class="fc-label">Critical bin detected</span>
+              <strong class="fc-value" id="fcCritical">—</strong>
+            </div>
+          </div>
+
+          <div class="float-card fc-2">
+            <span class="fc-icon" id="fcRouteIcon"></span>
+            <div>
+              <span class="fc-label">Route optimised</span>
+              <strong class="fc-value" id="fcRoute">—</strong>
+            </div>
+          </div>
+
+          <div class="float-card fc-3">
+            <span class="fc-icon" id="fcLeafIcon"></span>
+            <div>
+              <span class="fc-label">Collected this month</span>
+              <strong class="fc-value" id="fcWaste">—</strong>
+            </div>
+          </div>
+
+          <div class="stage-badge"><span class="pulse-dot"></span> simulated live feed</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- METRIC STRIP ---------------- -->
+  <section class="metric-strip">
+    <div class="metric-grid">
+      <div class="metric reveal">
+        <span class="metric-label">Bins online</span>
+        <strong class="metric-value" data-counter="totalBins">0</strong>
+        <span class="metric-foot">across 4 municipal zones</span>
+      </div>
+      <div class="metric reveal" data-delay="1">
+        <span class="metric-label">Average fill</span>
+        <strong class="metric-value"><span data-counter="avgFill" data-decimals="1">0</span><i>%</i></strong>
+        <span class="metric-foot">updated every 20 seconds</span>
+      </div>
+      <div class="metric reveal" data-delay="2">
+        <span class="metric-label">Collected today</span>
+        <strong class="metric-value"><span data-counter="todayKg">0</span><i>kg</i></strong>
+        <span class="metric-foot">verified pickups logged</span>
+      </div>
+      <div class="metric reveal" data-delay="3">
+        <span class="metric-label">Overflow prevented</span>
+        <strong class="metric-value"><span data-counter="critical">0</span><i>bins</i></strong>
+        <span class="metric-foot">flagged before capacity</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- PLATFORM ---------------- -->
+  <section class="section" id="platform">
+    <div class="section-head">
+      <span class="eyebrow reveal">Platform</span>
+      <h2 class="reveal" data-delay="1">Built like city infrastructure.<br />Felt like a consumer product.</h2>
+      <p class="reveal" data-delay="2">
+        Six connected systems keep the street clean without a spreadsheet in sight —
+        from the sensor on the lid to the report on the commissioner's desk.
+      </p>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature feature-wide reveal">
+        <span class="feature-index">01</span>
+        <div class="feature-icon" data-icon="map"></div>
+        <h3>Live bin telemetry</h3>
+        <p>Fill level, temperature and battery health stream from every bin. Markers shift from emerald to amber to red the moment a bin crosses a threshold.</p>
+        <div class="feature-meter">
+          <span class="fm-label">SB-1013 · Swargate</span>
+          <div class="fm-track"><span class="fm-fill" style="--fill:96%"></span></div>
+          <span class="fm-pct">96%</span>
+        </div>
+      </article>
+
+      <article class="feature reveal" data-delay="1">
+        <span class="feature-index">02</span>
+        <div class="feature-icon" data-icon="bolt"></div>
+        <h3>Overflow prediction</h3>
+        <p>A regression over the last 24 hours of readings estimates the exact hour a bin will top out — with a confidence score.</p>
+      </article>
+
+      <article class="feature reveal" data-delay="2">
+        <span class="feature-index">03</span>
+        <div class="feature-icon" data-icon="route"></div>
+        <h3>Smart dispatch</h3>
+        <p>Nearest-neighbour route planning orders the collection run and hands the crew a turn-by-turn distance and ETA.</p>
+      </article>
+
+      <article class="feature feature-tall reveal" data-delay="1">
+        <span class="feature-index">04</span>
+        <div class="feature-icon" data-icon="alert"></div>
+        <h3>Escalation that works</h3>
+        <p>Critical fill levels raise alerts instantly, deduplicated by bin and type, and auto-resolve the moment the bin is emptied.</p>
+        <ul class="mini-list">
+          <li><span class="tick"></span> Critical fill at 85%</li>
+          <li><span class="tick"></span> Predicted overflow within 5 h</li>
+          <li><span class="tick"></span> Sensor offline for maintenance</li>
+        </ul>
+      </article>
+
+      <article class="feature reveal" data-delay="2">
+        <span class="feature-index">05</span>
+        <div class="feature-icon" data-icon="crew"></div>
+        <h3>Fleet &amp; crew</h3>
+        <p>Assign vehicles and workers, track active runs, fuel and service windows from one roster.</p>
+      </article>
+
+      <article class="feature feature-wide reveal" data-delay="3">
+        <span class="feature-index">06</span>
+        <div class="feature-icon" data-icon="chart"></div>
+        <h3>Reports that hold up</h3>
+        <p>Thirty days of collection history, waste tonnage by zone, and collection efficiency — all computed from the same operational data the crews write to.</p>
+        <div class="spark-row" aria-hidden="true">
+          <span style="--h:32%"></span><span style="--h:48%"></span><span style="--h:41%"></span>
+          <span style="--h:63%"></span><span style="--h:55%"></span><span style="--h:78%"></span>
+          <span style="--h:66%"></span><span style="--h:88%"></span><span style="--h:74%"></span>
+          <span style="--h:96%"></span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ---------------- MAP PREVIEW ---------------- -->
+  <section class="section section-map" id="map-preview">
+    <div class="map-preview">
+      <div class="map-copy reveal">
+        <span class="eyebrow eyebrow--light">One map · every bin</span>
+        <h2>Click a bin. Watch the city answer.</h2>
+        <p>
+          The live map is the control room. Select a marker and the map glides into the exact
+          street, opens the bin's telemetry, predicts the time to full, and draws the driving
+          route from the closest vehicle.
+        </p>
+        <ul class="check-list">
+          <li><span class="tick"></span> Real OpenStreetMap tiles and coordinates</li>
+          <li><span class="tick"></span> Colour-coded markers with live fill rings</li>
+          <li><span class="tick"></span> Turn-by-turn route distance and ETA</li>
+          <li><span class="tick"></span> Multi-stop optimisation for the morning run</li>
+        </ul>
+        <a class="btn btn-primary" href="/map">Try the live map <span id="mapArrow"></span></a>
+        <p class="map-disclaimer">Telemetry shown on the map is generated by the SmartBin simulator, clearly labelled throughout the product.</p>
+      </div>
+
+      <div class="map-frame reveal" data-delay="1">
+        <div class="map-chrome">
+          <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
+          <span class="chrome-url mono">smartbin.city / live-map</span>
+        </div>
+        <div id="previewMap" class="preview-map"></div>
+        <div class="map-legend">
+          <span><i class="dot-green"></i> Normal</span>
+          <span><i class="dot-amber"></i> Nearly full</span>
+          <span><i class="dot-red"></i> Critical</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- HOW IT WORKS ---------------- -->
+  <section class="section" id="how">
+    <div class="section-head section-head--center">
+      <span class="eyebrow reveal">How it works</span>
+      <h2 class="reveal" data-delay="1">From lid to landfill, in four moves.</h2>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <span class="step-num">01</span>
+        <h3>Sense</h3>
+        <p>Ultrasonic and temperature readings arrive from each bin every 20 seconds. Values are stored as time-series history.</p>
+      </div>
+      <div class="step-line" aria-hidden="true"></div>
+      <div class="step reveal" data-delay="1">
+        <span class="step-num">02</span>
+        <h3>Predict</h3>
+        <p>Each bin gets a fill rate and a predicted time-to-full, recalculated from its recent slope.</p>
+      </div>
+      <div class="step-line" aria-hidden="true"></div>
+      <div class="step reveal" data-delay="2">
+        <span class="step-num">03</span>
+        <h3>Dispatch</h3>
+        <p>The planner groups urgent bins, orders the route, and assigns a vehicle and crew.</p>
+      </div>
+      <div class="step-line" aria-hidden="true"></div>
+      <div class="step reveal" data-delay="3">
+        <span class="step-num">04</span>
+        <h3>Verify</h3>
+        <p>Collections close the loop: the bin resets, alerts resolve, and the tonnage enters the report.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- CTA ---------------- -->
+  <section class="cta-band">
+    <div class="cta-inner reveal">
+      <span class="eyebrow eyebrow--light">Ready when the city wakes up</span>
+      <h2>A cleaner street starts with one click.</h2>
+      <p>Open the control room and follow a bin from full to emptied — in under a minute.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="/map">Launch the city map</a>
+        <a class="btn btn-ghost--light" href="/collections">Browse collections</a>
+      </div>
+      <div class="cta-note">Demo data · simulated IoT telemetry · BBMP municipal zones</div>
+    </div>
+    <div class="cta-rings" aria-hidden="true"><span></span><span></span><span></span></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" id="footMark"></span>
+      <div>
+        <span class="brand-name">SmartBin</span>
+        <p>Intelligent waste management for cities that measure twice.</p>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h5>Product</h5>
+        <a href="/map">City map</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/analytics">Analytics</a>
+      </div>
+      <div>
+        <h5>Operations</h5>
+        <a href="/bins">Dustbins</a>
+        <a href="/collections">Collections</a>
+        <a href="/fleet">Fleet &amp; crew</a>
+      </div>
+      <div>
+        <h5>Platform</h5>
+        <a href="#platform">Capabilities</a>
+        <a href="#how">How it works</a>
+        <a href="/api/dashboard/summary">Public API</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>© 2026 SmartBin Systems.</span>
+    <span>All telemetry in this demo is simulated in software — no physical sensors are connected.</span>
+  </div>
+</footer>
+
+<script src="/vendor/leaflet/leaflet.js"></script>
+<script src="/assets/js/common.js"></script>
+<script src="/assets/js/landing.js"></script>
+</body>
+</html>

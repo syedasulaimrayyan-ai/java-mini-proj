@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fleet &amp; crew · SmartBin</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/app.css" />
+</head>
+<body class="app">
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="app-main">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="page-content">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Resources</span>
+          <h2>Fleet &amp; crew</h2>
+          <p>Collection vehicles, fuel and service state, plus the crew roster with shift and zone assignments.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="refreshBtn">Refresh</button>
+      </div>
+
+      <section class="panel" style="margin-bottom:18px">
+        <div class="panel-head">
+          <div>
+            <h3>Collection vehicles</h3>
+            <p>Live status, fuel and capacity of each compactor</p>
+          </div>
+          <span class="chip chip--normal" id="fleetSummary"><span class="dot"></span><span>—</span></span>
+        </div>
+        <div class="fleet-grid" id="vehicleGrid">
+          <div class="skeleton" style="height:180px"></div>
+          <div class="skeleton" style="height:180px"></div>
+          <div class="skeleton" style="height:180px"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Crew roster</h3>
+            <p>Drivers, sorters and supervisors on shift</p>
+          </div>
+          <span class="chip" id="crewSummary">—</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px" id="crewGrid">
+          <div class="skeleton" style="height:64px"></div>
+          <div class="skeleton" style="height:64px"></div>
+          <div class="skeleton" style="height:64px"></div>
+          <div class="skeleton" style="height:64px"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="/assets/js/common.js"></script>
+<script src="/assets/js/fleet.js"></script>
+</body>
+</html>

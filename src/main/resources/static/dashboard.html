@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard · SmartBin</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/app.css" />
+</head>
+<body class="app">
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="app-main">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="page-content">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Operations overview</span>
+          <h2>City waste at a glance</h2>
+          <p id="dashSubtitle">Live snapshot of every bin, vehicle and collection across the municipal zones.</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn btn-ghost btn-sm" id="refreshBtn">
+            <span id="refreshIcon"></span>
+            <span>Refresh</span>
+          </button>
+          <a class="btn btn-primary btn-sm" href="/map">Open city map</a>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid">
+        <div class="kpi"><span class="skeleton" style="height:64px;display:block"></span></div>
+        <div class="kpi"><span class="skeleton" style="height:64px;display:block"></span></div>
+        <div class="kpi"><span class="skeleton" style="height:64px;display:block"></span></div>
+        <div class="kpi"><span class="skeleton" style="height:64px;display:block"></span></div>
+        <div class="kpi"><span class="skeleton" style="height:64px;display:block"></span></div>
+        <div class="kpi"><span class="skeleton" style="height:64px;display:block"></span></div>
+        <div class="kpi"><span class="skeleton" style="height:64px;display:block"></span></div>
+        <div class="kpi"><span class="skeleton" style="height:64px;display:block"></span></div>
+      </div>
+
+      <div class="dash-grid">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Waste collected</h3>
+              <p>Kilograms logged per day over the last 14 days</p>
+            </div>
+            <span class="chip chip--normal"><span class="dot"></span>Live totals</span>
+          </div>
+          <div class="chart-holder"><canvas id="wasteChart"></canvas></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Bin status mix</h3>
+              <p>Distribution across the network</p>
+            </div>
+          </div>
+          <div class="chart-holder"><canvas id="statusChart"></canvas></div>
+        </section>
+      </div>
+
+      <div class="dash-grid">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Collection activity</h3>
+              <p>Completed pickups per day</p>
+            </div>
+            <div class="legend-inline">
+              <span><i class="status-dot" style="background:#10b981"></i>Completed</span>
+            </div>
+          </div>
+          <div class="chart-holder"><canvas id="collectionChart"></canvas></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Zone performance</h3>
+              <p>Average fill level by municipal zone</p>
+            </div>
+          </div>
+          <div class="zone-bars" id="zoneBars">
+            <div class="skeleton" style="height:40px"></div>
+            <div class="skeleton" style="height:40px"></div>
+            <div class="skeleton" style="height:40px"></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="dash-grid">
+        <section class="panel" id="alerts">
+          <div class="panel-head">
+            <div>
+              <h3>Live alerts</h3>
+              <p>Critical fills, overflow predictions and sensor faults</p>
+            </div>
+            <a class="link-btn" href="/collections">Open collections</a>
+          </div>
+          <div class="alert-list" id="alertList">
+            <div class="skeleton" style="height:58px"></div>
+            <div class="skeleton" style="height:58px"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Up next</h3>
+              <p>Highest priority open collections</p>
+            </div>
+          </div>
+          <div class="upcoming-list" id="upcomingList">
+            <div class="skeleton" style="height:50px"></div>
+            <div class="skeleton" style="height:50px"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="/vendor/chartjs/chart.umd.js"></script>
+<script src="/assets/js/common.js"></script>
+<script src="/assets/js/dashboard.js"></script>
+</body>
+</html>

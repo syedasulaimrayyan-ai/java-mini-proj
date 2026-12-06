@@ -1,0 +1,59 @@
+server:
+  port: ${SMARTBIN_PORT:8090}
+  compression:
+    enabled: true
+    mime-types: text/html,text/css,application/javascript,application/json,image/svg+xml
+
+spring:
+  application:
+    name: smartbin
+  datasource:
+    url: ${SMARTBIN_DB_URL:jdbc:mysql://127.0.0.1:3306/smartbin?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=utf8}
+    username: ${SMARTBIN_DB_USER:smartbin}
+    password: ${SMARTBIN_DB_PASSWORD:smartbin}
+    hikari:
+      maximum-pool-size: 10
+      pool-name: smartbin-pool
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          max-age: 0
+
+smartbin:
+  city:
+    name: ${SMARTBIN_CITY:Bengaluru}
+  map:
+    # Public client-side map token. Supply it through the environment, never commit it.
+    provider: ${SMARTBIN_MAP_PROVIDER:mapbox}
+    api-key: ${SMARTBIN_MAP_KEY:}
+  simulation:
+    enabled: ${SMARTBIN_SIMULATION:true}
+    interval-ms: 20000
+  routing:
+    osrm-base-url: https://router.project-osrm.org
+    osrm-enabled: true
+    timeout-ms: 4000
+  depot:
+    name: "BBMP Central Depot — Hudson Circle"
+    latitude: 12.9611
+    longitude: 77.5850
+
+logging:
+  level:
+    root: INFO
+    com.smartbin: INFO
+    org.hibernate.SQL: WARN

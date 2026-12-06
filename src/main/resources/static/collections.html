@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Collections · SmartBin</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/app.css" />
+</head>
+<body class="app">
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="app-main">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="page-content">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Dispatch board</span>
+          <h2>Collection workflow</h2>
+          <p>Assign vehicles, start runs and close pickups. Completing a collection resets the bin and resolves its alerts.</p>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost btn-sm" id="refreshBtn">Refresh</button>
+          <button class="btn btn-primary btn-sm" id="newTaskBtn">New collection</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="collectionKpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+        <div class="kpi"><span class="skeleton" style="height:52px;display:block"></span></div>
+        <div class="kpi"><span class="skeleton" style="height:52px;display:block"></span></div>
+        <div class="kpi"><span class="skeleton" style="height:52px;display:block"></span></div>
+        <div class="kpi"><span class="skeleton" style="height:52px;display:block"></span></div>
+      </div>
+
+      <div class="board" id="board">
+        <div class="board-col"><div class="board-head"><h4>Pending</h4><span>—</span></div><div class="skeleton" style="height:110px"></div></div>
+        <div class="board-col"><div class="board-head"><h4>Assigned</h4><span>—</span></div><div class="skeleton" style="height:110px"></div></div>
+        <div class="board-col"><div class="board-head"><h4>In progress</h4><span>—</span></div><div class="skeleton" style="height:110px"></div></div>
+        <div class="board-col"><div class="board-head"><h4>Completed</h4><span>—</span></div><div class="skeleton" style="height:110px"></div></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle">Title</h3>
+      <button class="modal-close" id="modalClose" aria-label="Close dialog">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<script src="/assets/js/common.js"></script>
+<script src="/assets/js/collections.js"></script>
+</body>
+</html>

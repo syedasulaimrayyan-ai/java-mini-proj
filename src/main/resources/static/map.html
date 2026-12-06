@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>City map · SmartBin</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css" />
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/app.css" />
+  <link rel="stylesheet" href="/assets/css/map.css" />
+</head>
+<body class="app">
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="app-main">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="map-main" id="mapMain">
+      <div class="map-canvas" id="mapCanvas" data-theme="midnight"></div>
+      <div class="map-vignette" aria-hidden="true"></div>
+
+      <!-- floating filter list + route summary -->
+      <div class="map-left">
+        <section class="map-panel" id="mapPanel">
+          <div class="mp-search">
+            <span class="mp-search-icon" id="searchIcon"></span>
+            <input id="binSearch" type="search" placeholder="Search bin ID, street, zone or status" autocomplete="off" aria-label="Search dustbins" />
+            <button class="mp-search-clear" id="searchClear" aria-label="Clear search" hidden></button>
+          </div>
+
+          <div class="mp-chips" id="statusChips">
+            <button class="mp-chip active" data-status="ALL">All</button>
+            <button class="mp-chip" data-status="NORMAL">Normal</button>
+            <button class="mp-chip" data-status="NEARLY_FULL">Nearly full</button>
+            <button class="mp-chip" data-status="CRITICAL">Critical</button>
+            <button class="mp-chip" data-status="OFFLINE">Offline</button>
+          </div>
+
+          <div class="mp-meta">
+            <span id="listCount" class="mp-count">Loading bins…</span>
+            <select id="zoneFilter" class="mp-select" aria-label="Filter by zone">
+              <option value="ALL">All zones</option>
+            </select>
+          </div>
+
+          <div class="mp-list" id="mapBinList">
+            <div class="mp-skeleton"><span class="skeleton" style="width:64%;height:12px"></span><span class="skeleton" style="width:38%;height:10px"></span></div>
+            <div class="mp-skeleton"><span class="skeleton" style="width:52%;height:12px"></span><span class="skeleton" style="width:44%;height:10px"></span></div>
+            <div class="mp-skeleton"><span class="skeleton" style="width:70%;height:12px"></span><span class="skeleton" style="width:30%;height:10px"></span></div>
+          </div>
+
+          <div class="mp-foot">
+            <button class="btn btn-dark btn-sm btn-block" id="optimiseBtn">
+              <span>Optimise morning route</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="route-card" id="routeCard" hidden></div>
+      </div>
+
+      <!-- map tool stack -->
+      <div class="map-tools">
+        <button class="map-tool" id="zoomIn" title="Zoom in" aria-label="Zoom in"></button>
+        <button class="map-tool" id="zoomOut" title="Zoom out" aria-label="Zoom out"></button>
+        <button class="map-tool" id="recenterBtn" title="Reset view to all dustbins" aria-label="Reset view"></button>
+        <button class="map-tool" id="criticalBtn" title="Show critical bins only" aria-label="Show critical bins only"><span class="tool-badge" id="criticalCount">0</span></button>
+        <button class="map-tool" id="vehicleBtn" title="Vehicle locations" aria-label="Vehicle locations"></button>
+        <button class="map-tool" id="tileToggle" title="Map style & API key" aria-label="Map style"></button>
+      </div>
+
+      <aside class="map-dock" id="vehiclePanel" hidden></aside>
+      <aside class="map-dock map-dock--style" id="stylePanel" hidden></aside>
+
+      <div class="map-legend-float" id="mapLegend">
+        <span><i class="dot-green"></i>Normal</span>
+        <span><i class="dot-amber"></i>Nearly full</span>
+        <span><i class="dot-red"></i>Critical</span>
+        <span><i class="dot-grey"></i>Offline</span>
+        <span class="legend-sep"></span>
+        <span class="sim-tag"><span class="pulse-dot"></span> Simulated sensors</span>
+        <span class="legend-sep"></span>
+        <span class="tile-credit" id="tileCredit">Community tiles</span>
+      </div>
+
+      <div class="map-statusbar" id="mapStatusBar">
+        <span class="msb-dot"></span>
+        <span id="mapStatusText">Connecting to live telemetry…</span>
+      </div>
+
+      <aside class="bin-drawer" id="binDrawer" aria-hidden="true"></aside>
+    </main>
+  </div>
+</div>
+
+<script src="/vendor/leaflet/leaflet.js"></script>
+<script src="/assets/js/common.js"></script>
+<script src="/assets/js/map.js"></script>
+</body>
+</html>
