@@ -1,0 +1,7 @@
+target/
+.git/
+.freebuff/
+*.log
+map-route.png
+.idea/
+.vscode/

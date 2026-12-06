@@ -1,0 +1,29 @@
+server:
+  # Vercel Functions route container traffic to port 80 unless PORT is set.
+  port: ${PORT:80}
+
+spring:
+  datasource:
+    # Hosted demo runs on an in-memory H2 database so it needs no external server.
+    # Everything is re-seeded by DataSeeder on boot; point SMARTBIN_DB_URL at MySQL
+    # to keep data between restarts.
+    url: ${SMARTBIN_DB_URL:jdbc:h2:mem:smartbin;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}
+    driver-class-name: ${SMARTBIN_DB_DRIVER:org.h2.Driver}
+    username: ${SMARTBIN_DB_USER:sa}
+    password: ${SMARTBIN_DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 5
+      pool-name: smartbin-pool
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: false
+  thymeleaf:
+    cache: true
+
+logging:
+  level:
+    root: INFO
