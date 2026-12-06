@@ -1,0 +1,7 @@
+target/
+.git/
+.freebuff/
+*.log
+*.png
+.idea/
+.vscode/

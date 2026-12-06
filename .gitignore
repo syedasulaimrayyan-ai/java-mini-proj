@@ -6,3 +6,6 @@ target/
 .DS_Store
 .env
 .freebuff/
+
+.vercel
+.env*
